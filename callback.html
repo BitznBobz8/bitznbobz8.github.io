@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>eBay OAuth Callback</title>
+</head>
+<body>
+  <h1>eBay OAuth Callback</h1>
+  <p>Authorisation received. You can close this page.</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+
+    if (code) {
+      document.body.innerHTML += "<pre>Auth code:\n" + code + "</pre>";
+      console.log("EBAY_AUTH_CODE:", code);
+    } else {
+      document.body.innerHTML += "<pre>No auth code found.</pre>";
+    }
+  </script>
+</body>
+</html>
